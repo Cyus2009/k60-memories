@@ -3,128 +3,454 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07152f">
-  <meta name="description" content="K60 Memories — thư mời, album ảnh, dòng thời gian và lưu bút công khai của K60A1, Kỳ Anh High School.">
-  <title>K60 Memories — The Last Chapter</title>
+  <meta name="theme-color" content="#040b18">
+  <meta name="description" content="K60 Memories — Chương Cuối (The Last Chapter): thư mời cá nhân hóa, album ảnh đồng bộ Google Drive, dòng thời gian và lưu bút của K60A1, THPT Kỳ Anh (2024–2027).">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="K60 Memories — Chương Cuối | THPT Kỳ Anh">
+  <meta property="og:description" content="Kho lưu trữ kỷ yếu kỹ thuật số của K60A1 (2024–2027): thư mời cá nhân hóa, album kỷ niệm, dòng thời gian và lưu bút.">
+  <meta property="og:locale" content="vi_VN">
+  <title>K60 Memories — Chương Cuối (The Last Chapter)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307152f'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%23e6c687' stroke-opacity='0.65' stroke-width='1.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='bold' fill='%23e6c687'%3EK60%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="sky" aria-hidden="true"><div class="stars"></div><div class="shooting-star"></div></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="K60 Memories trang chủ">
+  <a class="skip-link" href="#mainContent">Bỏ qua đến nội dung chính</a>
+
+  <!-- Ambient Night Sky Atmosphere -->
+  <div class="atmosphere" aria-hidden="true">
+    <canvas id="starCanvas"></canvas>
+    <div class="ambient-halo halo-gold"></div>
+    <div class="ambient-halo halo-navy"></div>
+    <div class="film-grain"></div>
+  </div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       MỞ ĐẦU — Sparkling Entrance Portal + Integrated Guestbook
+       ===================================================================== -->
+  <section class="portal" id="openingPortal" role="dialog" aria-modal="true" aria-labelledby="portalTitle">
+    <canvas class="portal-canvas" id="portalCanvas" aria-hidden="true"></canvas>
+    <div class="portal-shimmer" aria-hidden="true"></div>
+
+    <div class="portal-shell">
+      <div class="portal-intro">
+        <div class="portal-crest" aria-hidden="true">
+          <span class="portal-crest-mark">K<span>60</span></span>
+        </div>
+        <p class="eyebrow"><span class="eyebrow-rule"></span> THPT Kỳ Anh · Lớp K60A1 · 2024—2027</p>
+        <h2 class="portal-title" id="portalTitle">K60 Memories</h2>
+        <p class="portal-subtitle">Chương Cuối — The Last Chapter</p>
+        <p class="portal-copy">
+          Trước khi bước vào kho lưu trữ thanh xuân của K60A1, hãy để lại tên của bạn để mở tấm thư mời dành riêng cho bạn — và nếu muốn, gửi lại một dòng lưu bút cho những năm tháng ta đã đi qua cùng nhau.
+        </p>
+        <div class="portal-meta-row">
+          <button type="button" class="portal-read-btn" id="portalOpenNotes">
+            <span>✧</span> Đọc lưu bút K60
+          </button>
+          <span class="portal-notes-preview"><strong id="portalNoteCount">0</strong> lời nhắn đã được lưu giữ</span>
+        </div>
+      </div>
+
+      <div class="portal-card">
+        <div class="portal-card-head">
+          <p>Opening &amp; Guestbook</p>
+          <h2>Ghi tên &amp; mở cánh cửa kỷ niệm</h2>
+        </div>
+
+        <form class="entry-form" id="portalForm" novalidate>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="portalName">Tên của bạn *</label>
+              <input id="portalName" name="name" maxlength="60" placeholder="Ví dụ: Minh Anh" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="portalClass">Lớp <span class="field-opt">(tùy chọn)</span></label>
+              <input id="portalClass" name="className" maxlength="30" placeholder="12A1">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="portalAttendance">Bạn có tham dự kỷ yếu không?</label>
+            <select id="portalAttendance" name="attendance">
+              <option value="Chưa xác nhận">Chưa xác nhận</option>
+              <option value="Có, mình sẽ đến">Có, mình sẽ đến</option>
+              <option value="Rất tiếc, mình không thể đến">Rất tiếc, mình không thể đến</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="portalMessage">Lời nhắn gửi K60 <span class="field-opt">(không bắt buộc khi vào xem)</span></label>
+            <textarea id="portalMessage" name="message" maxlength="500" rows="3" placeholder="Một lời chúc, một kỷ niệm nhỏ, hay hẹn gặp nhau ngày kỷ yếu..."></textarea>
+          </div>
+
+          <div class="form-honey" aria-hidden="true">
+            <label for="portalWebsite">Website</label>
+            <input id="portalWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="portal-actions">
+            <button type="submit" class="btn btn-gold" id="portalSubmitBtn">
+              <span id="portalSubmitLabel">Mở cánh cửa kỷ niệm</span> <span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="portal-skip" id="portalSkipBtn">Chỉ vào xem trước (chưa nhập tên)</button>
+          </div>
+
+          <p class="form-status" id="portalStatus" role="status">
+            Nếu có gửi lời nhắn, nội dung sẽ được chủ website duyệt trước khi hiển thị công khai trên lưu bút K60.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       HEADER NAVIGATION
+       ===================================================================== -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home" aria-label="K60 Memories — Trang chủ">
       <span class="brand-mark">K<span>60</span></span>
-      <span class="brand-copy">KY ANH HIGH SCHOOL<small>COHORT 2024 — 2027</small></span>
+      <span class="brand-copy">
+        THPT KỲ ANH
+        <small>K60A1 · 2024 — 2027</small>
+      </span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
-    <nav id="mainNav">
-      <a href="#invitation">Thư mời</a><a href="#memories">Kỷ niệm</a><a href="#journey">Hành trình</a><a href="#guestbook">Lưu bút</a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+      <a href="#home" class="is-active">Trang chủ</a>
+      <a href="#invitation">Thư mời</a>
+      <a href="#memories">Kỷ niệm</a>
+      <a href="#journey">Hành trình</a>
     </nav>
-    <a class="nav-cta" href="#invitation">Join the day <span>↗</span></a>
+
+    <div class="topbar-actions">
+      <button type="button" class="nav-guestbook-btn" id="openGuestbookBtn" aria-label="Mở lưu bút K60" aria-controls="guestbookDrawer" aria-expanded="false">
+        <span aria-hidden="true">✦</span>
+        <span class="nav-guestbook-label">Lưu bút</span>
+        <span class="nav-badge" id="navNoteBadge">0</span>
+      </button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu điều hướng" aria-controls="mainNav" aria-expanded="false">☰</button>
+    </div>
   </header>
 
-  <main id="home">
-    <section class="hero section-shell">
+  <main id="mainContent">
+    <!-- ===================================================================
+         1. TRANG CHỦ — Cinematic Hero
+         =================================================================== -->
+    <section class="hero shell" id="home">
+      <div class="hero-watermark" aria-hidden="true">K60</div>
+
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE TIME CAPSULE · 2024—2027</p>
-        <h1>Some chapters<br>stay <em>forever.</em></h1>
-        <p class="hero-lead">Có những năm tháng rồi sẽ qua, nhưng những người từng đi cùng ta sẽ luôn ở lại trong một góc rất đẹp của thanh xuân.</p>
-        <div class="hero-actions"><a class="button button-gold" href="#memories">Khám phá kỷ niệm <span>↓</span></a><a class="text-link" href="#invitation">Đọc thư mời <span>↗</span></a></div>
-        <div class="hero-signature"><span class="signature-line"></span><span>Once a coder, always a K60er.</span></div>
+        <p class="hero-greeting" id="heroGreeting" aria-live="polite"></p>
+        <p class="eyebrow"><span class="eyebrow-rule"></span> Một hộp thời gian · 2024 — 2027</p>
+        <h1>
+          Có những chương,<br>
+          <span class="script-accent">ở lại mãi mãi.</span>
+        </h1>
+        <p class="hero-lead">
+          Có những năm tháng rồi sẽ khép lại, nhưng những gương mặt từng đi cùng ta dưới mái trường THPT Kỳ Anh sẽ luôn ở lại trong một góc rất đẹp của thanh xuân.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#memories">Khám phá kỷ niệm <span aria-hidden="true">↓</span></a>
+          <a class="btn-ghost-link" href="#invitation">Đọc thư mời của bạn <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-signature">
+          <span class="signature-line" aria-hidden="true"></span>
+          <span>Once a coder, always a K60er.</span>
+        </div>
       </div>
-      <div class="hero-art">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="hero-glow"></div>
-        <div class="hero-year">20<span>24</span><i>—</i>20<span>27</span></div>
-        <div class="hero-script">Thanh xuân<br><em>của chúng ta</em></div>
-        <div class="hero-school">KY ANH HIGH SCHOOL · CLASS OF K60</div>
-        <div class="paper-plane">➤</div><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div>
-        <div class="art-note">A moment<br>becomes a memory.</div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orb-glow"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-ring-spin"></div>
+        <span class="spark spark-a">✦</span>
+        <span class="spark spark-b">✧</span>
+        <span class="spark spark-c">✦</span>
+        <div class="hero-emblem">
+          <div class="hero-year">20<span>24</span><i>—</i>20<span>27</span></div>
+          <div class="hero-script">Thanh xuân<br><em>của chúng ta</em></div>
+          <div class="hero-school">THPT KỲ ANH · LỚP K60A1</div>
+        </div>
       </div>
-      <a class="scroll-cue" href="#invitation"><span></span> SCROLL TO REMEMBER</a>
+
+      <a class="scroll-cue" href="#invitation" aria-label="Cuộn xuống thư mời">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span>Cuộn để nhớ lại</span>
+      </a>
     </section>
 
-    <section class="invitation section-shell" id="invitation">
-      <div class="section-heading">
-        <p class="eyebrow">01 / THE INVITATION</p><h2>Một lời mời,<br><em>một lần hội ngộ.</em></h2>
+    <!-- Countdown Band -->
+    <section class="countdown-band" aria-label="Đếm ngược đến ngày kỷ yếu">
+      <div class="shell countdown-inner">
+        <div class="countdown-copy">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> Ngày gặp lại đang đến gần</p>
+          <h2>Đếm ngược đến <span class="script-accent">ngày hội ngộ.</span></h2>
+          <p class="countdown-note" id="countdownNote"></p>
+        </div>
+        <div class="countdown" id="countdownTimer" aria-label="Thời gian còn lại đến ngày kỷ yếu">
+          <div class="countdown-cell"><strong id="days">000</strong><span>NGÀY</span></div>
+          <i class="countdown-sep" aria-hidden="true">:</i>
+          <div class="countdown-cell"><strong id="hours">00</strong><span>GIỜ</span></div>
+          <i class="countdown-sep" aria-hidden="true">:</i>
+          <div class="countdown-cell"><strong id="minutes">00</strong><span>PHÚT</span></div>
+          <i class="countdown-sep" aria-hidden="true">:</i>
+          <div class="countdown-cell"><strong id="seconds">00</strong><span>GIÂY</span></div>
+        </div>
       </div>
-      <article class="invite-card">
-        <div class="invite-top"><span>KY ANH HIGH SCHOOL</span><span>COHORT 2024 — 2027</span></div>
-        <div class="invite-decor">✦</div>
-        <p class="invite-kicker">YOU ARE WARMLY INVITED TO</p>
+    </section>
+
+    <!-- ===================================================================
+         2. THƯ MỜI — Personalized Digital Invitation
+         =================================================================== -->
+    <section class="invitation shell reveal" id="invitation">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> 01 / Thư mời</p>
+        <h2>Một lời mời, <span class="script-accent">một lần hội ngộ.</span></h2>
+      </div>
+
+      <article class="invite-frame" aria-label="Thư mời tham dự kỷ yếu K60A1">
+        <span class="invite-corner corner-tl" aria-hidden="true"></span>
+        <span class="invite-corner corner-tr" aria-hidden="true"></span>
+        <span class="invite-corner corner-bl" aria-hidden="true"></span>
+        <span class="invite-corner corner-br" aria-hidden="true"></span>
+
+        <div class="invite-top">
+          <span>THPT KỲ ANH · LỚP K60A1</span>
+          <span>KHÓA 2024 — 2027</span>
+        </div>
+
+        <div class="invite-star" aria-hidden="true">✦</div>
+        <p class="invite-kicker">You are warmly invited to</p>
         <h3>Thư Mời</h3>
         <p class="invite-subtitle">Tham dự sự kiện kỷ yếu</p>
-        <div class="invite-recipient"><b>Gửi:</b> Bạn – một mảnh ghép đặc biệt trong thanh xuân của tôi.</div>
-        <p class="invite-body">Sau những năm tháng cùng học, cùng cười, cùng trưởng thành, đã đến lúc chúng ta lưu giữ lại những khoảnh khắc đẹp nhất bằng một chương trình kỷ yếu thật đặc biệt.</p>
-        <p class="invite-body invite-center">Với tất cả sự trân trọng và mong đợi,<br>tớ trân trọng mời bạn tham gia:</p>
-        <div class="event-ribbon"><span>★</span><div><strong>KỶ YẾU K60A1</strong><small>“Cùng nhau giải mã thanh xuân!”</small></div><span>★</span></div>
-        <div class="invite-details">
-          <div><span class="detail-icon">▦</span><p>THỜI GIAN<strong>31/01/2027</strong><small>Chủ Nhật</small></p></div>
-          <div><span class="detail-icon">♙</span><p>NGƯỜI MỜI<strong>Nguyễn Thiện An</strong><small>Lớp 12A1</small></p></div>
+
+        <div class="invite-recipient-box">
+          <span class="invite-recipient-label">Kính mời</span>
+          <span class="invite-recipient-name" id="inviteRecipientName">Bạn thân mến</span>
+          <span class="invite-recipient-meta" id="inviteRecipientMeta">một mảnh ghép đặc biệt của thanh xuân K60</span>
+          <button type="button" class="invite-edit-trigger" id="editVisitorBtn">Chỉnh sửa tên ✎</button>
         </div>
-        <div class="invite-to"><span>✉</span><b>Kính mời:</b><i></i></div>
-        <p class="invite-closing">Hãy cùng nhau viết tiếp những dòng code cuối cùng<br>cho một thời học sinh rực rỡ, trước khi bước sang hành trình mới nhé!</p>
+
+        <p class="invite-body">
+          Sau những năm tháng cùng học, cùng cười và cùng trưởng thành, đã đến lúc chúng ta lưu giữ lại những khoảnh khắc đẹp nhất bằng một buổi kỷ yếu thật trọn vẹn và đáng nhớ.
+        </p>
+        <p class="invite-body invite-center">
+          Với tất cả sự trân trọng và mong đợi,<br>
+          tớ trân trọng mời bạn tham gia:
+        </p>
+
+        <div class="event-ribbon">
+          <span aria-hidden="true">★</span>
+          <div>
+            <strong id="inviteEventName">KỶ YẾU K60A1</strong>
+            <small>“Cùng nhau giải mã thanh xuân!”</small>
+          </div>
+          <span aria-hidden="true">★</span>
+        </div>
+
+        <div class="invite-details">
+          <div class="invite-detail">
+            <span class="detail-icon" aria-hidden="true">▦</span>
+            <p>
+              Thời gian
+              <strong id="inviteEventDate">31/01/2027</strong>
+              <small id="inviteEventWeekday">Chủ Nhật · 08:00</small>
+            </p>
+          </div>
+          <div class="invite-detail">
+            <span class="detail-icon" aria-hidden="true">♙</span>
+            <p>
+              Người mời
+              <strong id="inviteInviter">Nguyễn Thiện An</strong>
+              <small id="inviteInviterClass">Lớp 12A1</small>
+            </p>
+          </div>
+        </div>
+
+        <div class="invite-rsvp-echo" id="inviteRsvpEcho" hidden></div>
+
+        <p class="invite-closing">
+          Hãy cùng nhau viết tiếp những dòng code cuối cùng cho một thời học sinh rực rỡ, trước khi mỗi người bước sang một hành trình mới nhé!
+        </p>
         <p class="invite-sign">Rất mong bạn có mặt!</p>
-        <div class="invite-foot"><span>K60 ✦</span><small>— CLASS OF KY ANH HIGH SCHOOL —</small></div>
+
+        <div class="invite-foot">
+          <span>K60 ✦</span>
+          <small>— KY ANH HIGH SCHOOL —</small>
+        </div>
       </article>
+
       <p class="invite-caption">A day to meet again. A memory to keep forever.</p>
     </section>
 
-    <section class="countdown-section">
-      <div class="section-shell countdown-inner">
-        <div><p class="eyebrow">THE DAY IS GETTING CLOSER</p><h2>Đếm ngược<br><em>đến ngày gặp lại.</em></h2></div>
-        <div class="countdown" aria-label="Đếm ngược đến ngày 31 tháng 1 năm 2027">
-          <div><strong id="days">000</strong><span>NGÀY</span></div><i>:</i><div><strong id="hours">00</strong><span>GIỜ</span></div><i>:</i><div><strong id="minutes">00</strong><span>PHÚT</span></div><i>:</i><div><strong id="seconds">00</strong><span>GIÂY</span></div>
+    <!-- ===================================================================
+         3. KỶ NIỆM — Interactive Memory Archive (Google Drive Sync)
+         =================================================================== -->
+    <section class="memories shell reveal" id="memories">
+      <div class="section-heading heading-row">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule"></span> 02 / Kỷ niệm</p>
+          <h2>Những điều ta <span class="script-accent">muốn giữ lại.</span></h2>
         </div>
+        <p class="section-lead">
+          Mỗi bức ảnh là một mảnh ghép. Mỗi khoảnh khắc là một lần thanh xuân được gọi tên và cất giữ mãi mãi.
+        </p>
+      </div>
+
+      <div class="gallery-toolbar">
+        <div class="filter-list" id="filters" role="group" aria-label="Lọc ảnh theo danh mục">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">Tất cả</button>
+          <button type="button" class="filter" data-filter="class" aria-pressed="false">Lớp học</button>
+          <button type="button" class="filter" data-filter="friends" aria-pressed="false">Bạn bè</button>
+          <button type="button" class="filter" data-filter="yearbook" aria-pressed="false">Kỷ yếu</button>
+          <button type="button" class="filter" data-filter="moments" aria-pressed="false">Khoảnh khắc</button>
+        </div>
+        <div class="gallery-meta">
+          <span id="photoCount" class="photo-count">0 KHOẢNH KHẮC</span>
+          <button type="button" class="sync-refresh-btn" id="syncRefreshBtn" title="Đồng bộ lại ảnh từ Google Drive">
+            <span class="sync-icon" aria-hidden="true">↻</span> Đồng bộ
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="gallery" aria-live="polite"></div>
+
+      <div class="gallery-note">
+        <span aria-hidden="true">✦</span>
+        Album được tự động cập nhật từ Google Drive theo từng khoảnh khắc của K60A1.
+        <small id="gallerySyncStatus" class="gallery-sync-status">ĐANG CHUẨN BỊ ĐỒNG BỘ…</small>
       </div>
     </section>
 
-    <section class="memories section-shell" id="memories">
-      <div class="section-heading heading-row"><div><p class="eyebrow">02 / THE MEMORY ARCHIVE</p><h2>Những điều<br><em>ta muốn giữ lại.</em></h2></div><p class="section-description">Mỗi bức ảnh là một mảnh ghép. Mỗi khoảnh khắc là một lần thanh xuân được gọi tên.</p></div>
-      <div class="gallery-toolbar"><div class="filter-list" id="filters"><button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="class">Lớp học</button><button class="filter" data-filter="friends">Bạn bè</button><button class="filter" data-filter="yearbook">Kỷ yếu</button><button class="filter" data-filter="moments">Khoảnh khắc</button></div><span id="photoCount" class="photo-count"></span></div>
-      <div class="gallery-grid" id="gallery"></div>
-      <div class="gallery-note"><span>✦</span> Album sẽ được cập nhật dần theo từng khoảnh khắc của K60A1. <small id="gallerySyncStatus" class="gallery-sync-status">ALBUM DEMO · CHƯA KẾT NỐI GOOGLE DRIVE</small></div>
-    </section>
+    <!-- ===================================================================
+         4. DÒNG THỜI GIAN — Chronological Story Timeline
+         =================================================================== -->
+    <section class="journey shell reveal" id="journey">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> 03 / Dòng thời gian</p>
+        <h2>Ba năm, một <span class="script-accent">thanh xuân.</span></h2>
+        <p class="section-lead">
+          Từ những ngày đầu còn xa lạ cho đến lúc nhận ra, chúng ta đã trở thành một phần khó quên trong câu chuyện của nhau.
+        </p>
+      </div>
 
-    <section class="journey section-shell" id="journey">
-      <div class="section-heading"><p class="eyebrow">03 / OUR JOURNEY</p><h2>Ba năm, một <em>thanh xuân.</em></h2><p class="section-description">Từ những ngày đầu còn xa lạ đến lúc nhận ra, chúng ta đã trở thành một phần trong câu chuyện của nhau.</p></div>
       <div class="timeline" id="timeline"></div>
     </section>
 
-    <section class="guestbook-section" id="guestbook">
-      <div class="section-shell guestbook-layout">
-        <div><p class="eyebrow">04 / LEAVE A LITTLE NOTE</p><h2>Gửi lại một<br><em>dòng thanh xuân.</em></h2><p class="guestbook-intro">Một lời chúc, một câu chuyện, hay đơn giản là lời xác nhận bạn sẽ có mặt. Những dòng chữ này sẽ trở thành một phần của cuốn lưu bút K60.</p><div class="guestbook-quote">“Có thể chúng ta không đi cùng nhau mãi mãi, nhưng đã từng cùng nhau đi qua một quãng đường thật đẹp.”</div></div>
-        <form class="guest-form" id="guestForm">
-          <label for="guestName">Tên của bạn</label><input id="guestName" name="name" maxlength="60" placeholder="Tên / biệt danh" required>
-          <label for="guestClass">Lớp</label><input id="guestClass" name="className" maxlength="30" placeholder="Ví dụ: 12A1">
-          <label for="guestAttendance">Bạn có tham dự kỷ yếu không?</label>
-          <select id="guestAttendance" name="attendance" required>
-            <option value="Chưa xác nhận">Chưa xác nhận</option>
-            <option value="Có, mình sẽ đến">Có, mình sẽ đến</option>
-            <option value="Rất tiếc, mình không thể đến">Rất tiếc, mình không thể đến</option>
-          </select>
-          <label for="guestMessage">Lời nhắn</label><textarea id="guestMessage" name="message" maxlength="500" rows="4" placeholder="Để lại một lời nhắn cho K60..." required></textarea>
-          <div class="form-honey" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-          <button class="button button-gold" type="submit">Gửi lời nhắn <span>↗</span></button>
-          <p class="form-status" id="formStatus" role="status">Lời nhắn và xác nhận tham dự sẽ hiển thị công khai sau khi gửi thành công.</p>
-        </form>
+    <!-- ===================================================================
+         FINALE
+         =================================================================== -->
+    <section class="finale shell reveal">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> Lời kết</p>
+      <h2>Hẹn gặp bạn ở <span class="script-accent">chương tiếp theo.</span></h2>
+      <p>Ở nơi thanh xuân K60A1 được lưu giữ bằng ánh sáng, kỷ niệm và những dòng lưu bút chân thành.</p>
+      <div class="finale-actions">
+        <a class="btn btn-outline" href="#invitation">Xem lại thư mời ↑</a>
+        <button type="button" class="btn btn-gold" id="finaleGuestbookBtn">Đọc &amp; gửi lưu bút ↗</button>
       </div>
-      <div class="guest-notes section-shell" id="guestNotes">
-        <div class="guest-notes-head"><div><p class="notes-heading">A FEW WORDS TO KEEP</p><h3>Những lời nhắn từ mọi người</h3></div><span id="guestCount">0 LỜI NHẮN</span></div>
-        <div class="notes-wall" id="notesWall"><div class="notes-empty">Những lời nhắn đầu tiên đang chờ bạn.</div></div>
-      </div>
-    </section>
-
-    <section class="finale section-shell">
-      <p class="eyebrow">ONE LAST THING</p><h2>See you in the<br><em>next chapter.</em></h2><p>Hẹn gặp bạn — ở nơi thanh xuân được lưu giữ.</p><a class="button button-outline" href="#invitation">Quay lại thư mời ↑</a>
-      <div class="finale-mark">K60<span>✦</span></div>
+      <div class="finale-mark" aria-hidden="true">K60<span>✦</span></div>
     </section>
   </main>
-  <footer class="footer"><div class="footer-brand">K60 <span>MEMORIES</span></div><p>Made with memories · KY ANH HIGH SCHOOL · 2024—2027</p><a href="#home">BACK TO TOP ↑</a></footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Đóng">×</button><button class="lightbox-prev" id="lightboxPrev" aria-label="Ảnh trước">‹</button><img id="lightboxImage" alt=""><button class="lightbox-next" id="lightboxNext" aria-label="Ảnh tiếp">›</button><p id="lightboxCaption"></p></div>
+  <footer class="footer">
+    <div class="footer-brand">K60 <span>MEMORIES</span></div>
+    <p>THPT KỲ ANH · LỚP K60A1 · KHÓA 2024 — 2027</p>
+    <a href="#home">LÊN ĐẦU TRANG ↑</a>
+  </footer>
+
+  <!-- =====================================================================
+       GUESTBOOK DRAWER (Approved Notes Wall + Add/Update Note Form)
+       ===================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="guestbookDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <p>K60 Guestbook</p>
+        <h2 id="drawerTitle">Lưu bút K60A1</h2>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Đóng lưu bút">×</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist" aria-label="Nội dung lưu bút">
+      <button type="button" class="drawer-tab is-active" id="tabNotes" role="tab" aria-selected="true" aria-controls="panelNotes">Lời nhắn công khai</button>
+      <button type="button" class="drawer-tab" id="tabWrite" role="tab" aria-selected="false" aria-controls="panelWrite">Gửi lời nhắn mới</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-panel" id="panelNotes" role="tabpanel" aria-labelledby="tabNotes">
+        <div class="notes-toolbar">
+          <span class="notes-count-label" id="guestCount">0 LỜI NHẮN</span>
+          <button type="button" class="sync-refresh-btn" id="refreshNotesBtn">
+            <span class="sync-icon" aria-hidden="true">↻</span> Tải lại
+          </button>
+        </div>
+        <div class="notes-wall" id="notesWall">
+          <div class="notes-empty">Những lời nhắn đầu tiên đang chờ bạn.</div>
+        </div>
+      </div>
+
+      <div class="drawer-panel" id="panelWrite" role="tabpanel" aria-labelledby="tabWrite" hidden>
+        <form class="entry-form" id="drawerForm" novalidate>
+          <div class="field">
+            <label for="drawerName">Tên của bạn *</label>
+            <input id="drawerName" name="name" maxlength="60" placeholder="Tên / biệt danh" required>
+          </div>
+          <div class="field">
+            <label for="drawerClass">Lớp <span class="field-opt">(tùy chọn)</span></label>
+            <input id="drawerClass" name="className" maxlength="30" placeholder="Ví dụ: 12A1">
+          </div>
+          <div class="field">
+            <label for="drawerAttendance">Bạn có tham dự kỷ yếu không?</label>
+            <select id="drawerAttendance" name="attendance">
+              <option value="Chưa xác nhận">Chưa xác nhận</option>
+              <option value="Có, mình sẽ đến">Có, mình sẽ đến</option>
+              <option value="Rất tiếc, mình không thể đến">Rất tiếc, mình không thể đến</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="drawerMessage">Lời nhắn *</label>
+            <textarea id="drawerMessage" name="message" maxlength="500" rows="4" placeholder="Để lại một lời nhắn cho K60..." required></textarea>
+          </div>
+          <div class="form-honey" aria-hidden="true">
+            <label for="drawerWebsite">Website</label>
+            <input id="drawerWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-gold" id="drawerSubmitBtn">Gửi lời nhắn <span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="drawerStatus" role="status">
+            Lời nhắn sẽ hiển thị công khai sau khi được chủ website duyệt.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <span class="drawer-foot-note">Đồng bộ trực tiếp với Google Sheets</span>
+      <button type="button" class="btn-ghost-link" id="replayPortalBtn">Mở lại màn chào <span class="arrow" aria-hidden="true">↺</span></button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       FULLSCREEN LIGHTBOX
+       ===================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" aria-hidden="true">
+    <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Đóng xem ảnh">×</button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Ảnh trước">‹</button>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImage" alt="">
+      <div class="lightbox-fallback" id="lightboxFallback" hidden>Không tải được ảnh này.</div>
+    </div>
+    <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Ảnh tiếp theo">›</button>
+    <div class="lightbox-caption-bar">
+      <p class="lightbox-counter" id="lightboxCounter"></p>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <p class="lightbox-note" id="lightboxNote"></p>
+    </div>
+  </div>
+
   <script src="js/config.js"></script>
   <script src="js/photos.js"></script>
   <script src="js/memories.js"></script>
