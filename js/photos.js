@@ -11,6 +11,12 @@ window.K60_PHOTOS = [
   { title: "Những người bạn", category: "friends", src: "assets/photos/placeholder-friends.svg", note: "THE PEOPLE" },
   { title: "Một ngày thật đẹp", category: "yearbook", src: "assets/photos/placeholder-yearbook.svg", note: "YEARBOOK DAY" },
   { title: "Khoảnh khắc không tên", category: "moments", src: "assets/photos/placeholder-moments.svg", note: "LITTLE MOMENTS" },
+  {
+  title: "alime",
+  category: "class",
+  driveId: "1CZs836xeJDDF7WLbLRLsm0GnLoUewaJV",
+  note: "K60A1 · 2027"
+},
   // Ví dụ Google Drive:
   // { title: "Ảnh tập thể", category: "yearbook", driveId: "1AbCdEfGhIjKlMnOp", note: "K60A1 · 2027" },
   // Ví dụ ảnh nằm trong repo:
