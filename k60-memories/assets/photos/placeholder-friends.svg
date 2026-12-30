@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102b50"/><stop offset="1" stop-color="#07152f"/></linearGradient><radialGradient id="r"><stop stop-color="#e9c98a" stop-opacity=".25"/><stop offset="1" stop-color="#e9c98a" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/><circle cx="400" cy="300" r="270" fill="url(#r)"/>
+<g fill="none" stroke="#e9c98a" stroke-opacity=".4"><ellipse cx="400" cy="300" rx="300" ry="150" transform="rotate(-18 400 300)"/><ellipse cx="400" cy="300" rx="240" ry="190" transform="rotate(35 400 300)"/></g>
+<g fill="#e9c98a"><circle cx="140" cy="120" r="3"/><circle cx="660" cy="190" r="2"/><circle cx="590" cy="450" r="3"/><path d="M400 180l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/></g>
+<text x="400" y="300" fill="#f4e4c2" text-anchor="middle" font-family="Georgia,serif" font-size="48" letter-spacing="5">BẠN BÈ</text>
+<text x="400" y="350" fill="#aeb8c7" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-style="italic">Những người ở lại</text>
+</svg>
