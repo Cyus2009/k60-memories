@@ -4,13 +4,15 @@ Website kỷ yếu công khai dành cho K60A1, Kỳ Anh High School (2024–2027
 
 ## Tính năng
 
-- Thư mời kỷ yếu với thông tin người mời, ngày tổ chức và dòng kính mời.
-- Đồng hồ đếm ngược đến ngày 31/01/2027.
-- Album ảnh tự đọc từ 4 thư mục Google Drive mỗi khi khách tải lại trang; có bộ lọc và chế độ xem ảnh lớn.
-- Memory Timeline tự sắp xếp theo ngày; mỗi cột mốc có tiêu đề, câu chuyện và ảnh.
-- Interactive Guestbook: khách gửi tên, lớp, xác nhận tham dự và lời nhắn.
+- **Màn mở đầu tương tác (Opening Portal):** nền sao lấp lánh, nhập tên cá nhân hóa thư mời và gửi lưu bút trực tiếp (tích hợp toàn bộ chức năng lưu bút vào phần mở đầu).
+- **Trang chủ (Hero)** đậm chất điện ảnh với lời chào cá nhân hóa và biểu tượng K60A1.
+- **Thư mời kỷ yếu** tự động điền tên/lớp người nhận (hỗ trợ cả tham số URL `?to=Tên`), thông tin sự kiện lấy trực tiếp từ `js/config.js`.
+- **Đồng hồ đếm ngược** đến ngày 31/01/2027 (tự chuyển thông điệp chúc mừng khi qua ngày sự kiện).
+- **Album Kỷ niệm** tự đọc từ 4 thư mục Google Drive mỗi khi tải trang hoặc bấm Đồng bộ; có bộ lọc và lightbox toàn màn hình (hỗ trợ phím mũi tên, `Esc`, vuốt cảm ứng).
+- **Dòng thời gian (Timeline)** bố cục so le trên desktop, tự sắp xếp theo ngày; mỗi cột mốc có ảnh, nhãn thời gian, tiêu đề và câu chuyện.
+- **Ngăn Lưu bút (Guestbook Drawer):** đọc lời nhắn đã duyệt từ Google Sheets và gửi lời nhắn mới bất kỳ lúc nào.
 - Lời nhắn chỉ xuất hiện công khai sau khi chủ website duyệt trong Google Sheets.
-- Responsive cho điện thoại, máy tính bảng và desktop.
+- Responsive cho điện thoại, máy tính bảng và desktop, hỗ trợ `prefers-reduced-motion`.
 
 ## Cấu trúc thư mục
 
@@ -21,15 +23,14 @@ k60-memories/
 ├── css/
 │   └── style.css
 ├── js/
-│   ├── config.js       # thông tin sự kiện và URL guestbook
-│   ├── photos.js       # dữ liệu album ảnh
+│   ├── config.js       # thông tin sự kiện và URL Apps Script
+│   ├── photos.js       # dữ liệu ảnh dự phòng khi chưa kết nối Drive
 │   ├── memories.js     # dữ liệu Memory Timeline
-│   └── app.js          # logic giao diện, gallery, countdown, guestbook
+│   └── app.js          # canvas sao, màn mở đầu, thư mời cá nhân hóa, gallery, lightbox, timeline, lưu bút
 ├── assets/
-│   ├── photos/         # ảnh lưu trực tiếp trong repository
-│   └── music/          # thư mục dự phòng cho nhạc nền
+│   └── photos/         # ảnh SVG dự phòng lưu trực tiếp trong repository
 └── google-apps-script/
-    └── Code.gs         # backend Google Sheets
+    └── Code.gs         # backend Google Sheets & Google Drive
 ```
 
 ## 1. Chạy thử trên máy
@@ -191,7 +192,8 @@ Mở `js/config.js` để chỉnh ngày giờ, tên sự kiện, người mời 
 
 ## 9. Quy trình cập nhật định kỳ
 
-- Thêm ảnh: cập nhật `js/photos.js`.
+- Thêm/xóa/đổi tên ảnh: thao tác trực tiếp trong 4 thư mục Google Drive đã cấu hình (`js/photos.js` chỉ dùng làm dữ liệu dự phòng).
 - Thêm câu chuyện/cột mốc: cập nhật `js/memories.js`.
-- Duyệt lời nhắn: cập nhật cột `Status` trong Google Sheets.
+- Duyệt lời nhắn: cập nhật cột `Status` thành `APPROVED` hoặc `REJECTED` trong Google Sheets.
 - Sau khi sửa file website, commit/push lên GitHub để GitHub Pages triển khai phiên bản mới.
+- Nếu có sửa `google-apps-script/Code.gs`, dán lại vào Apps Script và chọn **Deploy → Manage deployments → Edit → New version → Deploy**.
