@@ -8,5 +8,5 @@ window.K60_CONFIG = {
   // Endpoint công khai: khách có thể đọc lời nhắn và gửi lời nhắn mới.
   guestbookEndpoint: "https://script.google.com/macros/s/AKfycbyoUAaQsQt5ER5TeFqmdJzxsZz4sUTWxQ1Qiy4WC9tGAh3OgCXv88wljyIpeoFJAz4QVg/exec",
   // Dùng cùng URL Apps Script Web App; endpoint này trả danh sách ảnh Drive khi tải lại trang.
-  drivePhotoEndpoint: "https://script.google.com/macros/s/AKfycbwSsnOG9p3bvU4FT7WoWcjUzQiqYrZ7779ZtvyACEbAx5d2n5dbdChZdwytuu8FsaRj/exec"
+  drivePhotoEndpoint: "https://script.google.com/macros/s/AKfycbyoUAaQsQt5ER5TeFqmdJzxsZz4sUTWxQ1Qiy4WC9tGAh3OgCXv88wljyIpeoFJAz4QVg/exec"
 };
